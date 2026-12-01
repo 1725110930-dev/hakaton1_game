@@ -1,0 +1,14 @@
+:root {
+  color-scheme: dark;
+  --ink: #18111c;
+  --panel: #2b202e;
+  --paper: #f8e5cc;
+  --muted: #d4bba9;
+  --gold: #f0bc79;
+  --edge: #a36e59;
+  --focus: #ffd296;
+  --mono: ui-monospace, 'Courier New', monospace;
+  --serif: Georgia, serif;
+  font-family: system-ui, sans-serif;
+  color: var(--paper);
+}
