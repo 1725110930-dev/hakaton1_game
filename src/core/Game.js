@@ -6,6 +6,7 @@ import { BootScene } from '../scenes/BootScene.js';
 import { CourtScene } from '../scenes/CourtScene.js';
 import { MenuScene } from '../scenes/MenuScene.js';
 import { ResultScene } from '../scenes/ResultScene.js';
+import { AudioSystem } from '../systems/AudioSystem.js';
 import { CaseSystem } from '../systems/CaseSystem.js';
 import { LawSystem } from '../systems/LawSystem.js';
 import { PhysicsSystem } from '../systems/PhysicsSystem.js';
@@ -26,6 +27,7 @@ export class Game {
     this.app = new Application();
     this.state = new GameState();
     this.assets = new AssetManager();
+    this.audio = new AudioSystem(new URL(`${import.meta.env.BASE_URL}assets/audio/`, document.baseURI));
     this.save = new SaveSystem();
     this.cases = new CaseSystem(cases, characters, this.save.load());
     this.laws = new LawSystem(laws);
@@ -65,6 +67,7 @@ export class Game {
 
   begin() {
     if (this.state.current !== S.MENU) return;
+    this.audio.play('music');
     if (!this.cases.hasPending()) this.cases.reset();
     this.startCase();
   }
@@ -126,6 +129,7 @@ export class Game {
 
   destroy() {
     this.destroyed = true;
+    this.audio.destroy();
     if (!this.scenes) return;
     window.removeEventListener('resize', this.resize);
     this.clearFlash();

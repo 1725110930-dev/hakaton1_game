@@ -45,7 +45,10 @@ export class CourtScene {
       const talk = () => {
         if (this.game.state.current !== S.INVESTIGATION) return;
         this.clearDialogue();
-        this.dialogue = dialogueBox(this.speech, this.layers.interface, assets, participant, dialogue.next());
+        this.dialogue = dialogueBox(this.speech, this.layers.interface, assets, participant, dialogue.next(), (typing) => {
+          if (typing) this.game.audio.play('talk');
+          else this.game.audio.stop('talk');
+        });
       };
       const name = button(participant.name, talk, 'button nameplate');
       name.setAttribute('aria-label', `Escuchar a ${participant.name}, ${participant.role.toLowerCase()}`);
@@ -79,6 +82,7 @@ export class CourtScene {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) this.finishArrival();
     else {
       this.arrivalElapsed = 0;
+      this.game.audio.play('audience');
       this.setInteractive(null);
       for (const { entity, control } of this.npcs) {
         entity.arrive(0);
@@ -89,6 +93,7 @@ export class CourtScene {
 
   finishArrival() {
     this.arrivalElapsed = null;
+    this.game.audio.stop('audience');
     for (const { entity, control } of this.npcs) {
       entity.arrive(ARRIVAL_MS);
       control.hidden = false;
@@ -204,6 +209,7 @@ export class CourtScene {
 
   destroy() {
     this.clearDialogue();
+    this.game.audio.stop('audience');
     this.panel?.destroy();
     this.hud.remove();
     this.speech.remove();

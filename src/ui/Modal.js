@@ -1,5 +1,5 @@
 import { HEIGHT, WIDTH } from '../core/config.js';
-import { button, element } from './Button.js';
+import { element } from './Button.js';
 
 /** Vincula la tarjeta gráfica de Pixi con un diálogo HTML navegable por teclado. */
 export function modal({ overlay, layer, assets, alias, box, title, className = '', onClose, toggle, enterFrom = 0, showHeader = true }) {
@@ -16,9 +16,7 @@ export function modal({ overlay, layer, assets, alias, box, title, className = '
     const heading = element('h2', title);
     heading.id = 'panel-title';
     panel.setAttribute('aria-labelledby', heading.id);
-    const close = button('×', onClose, 'close-button');
-    close.setAttribute('aria-label', 'Cerrar panel');
-    header.append(heading, close);
+    header.append(heading);
     panel.append(header);
   } else panel.setAttribute('aria-label', title);
   const body = element('div', '', 'modal-body');

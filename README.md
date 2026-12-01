@@ -13,7 +13,7 @@ npm run dev
 
 Abre la dirección que indica Vite (normalmente `http://localhost:5173`). Usa ratón o pantalla táctil para activar personajes y objetos. Los botones de la interfaz también se pueden usar con teclado, y `Esc` cierra los paneles.
 
-1. Pulsa **Comenzar**. Las partes entran al tribunal en cuatro segundos. Después puedes pulsar los sprites del escritorio para investigar. La **Carta** brilla como sugerencia, pero no es obligatoria.
+1. Pulsa **Comenzar** para iniciar la música de fondo. Las partes entran al tribunal en cuatro segundos con el sonido del público. Después puedes pulsar los sprites para investigar; la **Carta** brilla como sugerencia, pero no es obligatoria.
 2. Pulsa a cualquiera de las dos partes para leer una frase al azar. El texto se escribe solo y permanece dos segundos tras terminar; al volver a pulsar recibirás otro testimonio.
 3. En la **Libreta**, elige una categoría del índice y luego una ficha en la página izquierda. Su contenido se escribe en la derecha; puedes saltar la animación con **Mostrar texto completo**.
 4. Abre el **mazo**. Marca a una persona o a ambas, elige una categoría y selecciona una de las cuatro combinaciones de multa y prisión, sin teclear cifras. Para ganar el caso deben coincidir los cuatro datos con la clave. El acta desglosa el resultado y permite continuar la ronda.
